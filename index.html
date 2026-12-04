@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IBM Tape Sort</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-S0RHWC18.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-SaruZThq.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div class="brand">
+          <span class="brand-kicker">Magnetic tape unit</span>
+          <span id="model-name" class="brand-name">IBM 729 IV</span>
+        </div>
+        <div class="spec" id="spec-line">112.5 in/s · 556 / in</div>
+        <div class="clock-wrap">
+          <span class="clock-kicker">Machine time</span>
+          <span id="clock" class="clock">0:00.000</span>
+        </div>
+      </header>
+      <div id="stage-wrap">
+        <canvas id="stage"></canvas>
+        <div id="caption" class="caption" hidden></div>
+        <div id="printout" class="printout" hidden></div>
+        <div id="endcard" class="endcard" hidden></div>
+      </div>
+      <aside id="panel">
+        <section>
+          <h2>Transport</h2>
+          <label>Model
+            <select id="model"></select>
+          </label>
+          <label>Algorithm
+            <select id="algorithm">
+              <option value="balanced">Balanced merge</option>
+              <option value="polyphase">Polyphase merge</option>
+              <option value="cascade">Cascade merge</option>
+            </select>
+          </label>
+        </section>
+        <section>
+          <h2>Payroll file</h2>
+          <label>Records <output id="records-out">36</output>
+            <input id="records" type="range" min="12" max="144" step="6" value="36" />
+          </label>
+          <label>In memory <output id="memory-out">6</output>
+            <input id="memory" type="range" min="2" max="16" step="1" value="6" />
+          </label>
+          <label>Drives <output id="drives-out">6</output>
+            <input id="drives" type="range" min="3" max="6" step="1" value="6" />
+          </label>
+          <p id="gap-note" class="note"></p>
+        </section>
+        <section>
+          <h2>Run</h2>
+          <div class="row">
+            <button id="play" type="button" class="primary">Run</button>
+            <button id="step" type="button">Step</button>
+            <button id="restart" type="button">Reset</button>
+          </div>
+          <label>Clock rate
+            <select id="rate">
+              <option value="0.02">1/50 real time</option>
+              <option value="0.05">1/20 real time</option>
+              <option value="0.1" selected>1/10 real time</option>
+              <option value="0.25">1/4 real time</option>
+              <option value="1">Real time</option>
+              <option value="8">8× real time</option>
+            </select>
+          </label>
+          <div class="row">
+            <button id="sound" type="button">Sound off</button>
+            <button id="print" type="button">Printout</button>
+          </div>
+          <a id="demo-link" href="?demo=1">Play the demo reel</a>
+        </section>
+        <section>
+          <h2>Compare</h2>
+          <div id="compare"></div>
+        </section>
+        <p class="footnote">Timings from the 727 and 729 customer-engineering manuals. Sources in docs/HISTORY.md.</p>
+      </aside>
+    </div>
+  </body>
+</html>
